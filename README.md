@@ -3,6 +3,28 @@
 ## What is this?
 This guide helps you set up your own VPN (Virtual Private Network) server using StrongSwan and IPsec. A VPN allows you to securely connect to your server from anywhere and route your internet traffic through it, protecting your privacy and allowing access to your local network resources.
 
+## 🚀 Quick Start (Automated Setup)
+
+**For beginners who want the fastest setup:**
+
+1. Download and run the automated script:
+```bash
+wget https://raw.githubusercontent.com/scopenco/StrongSwan-minimal-VPN-setup-guide/main/setup_vpn.sh
+chmod +x setup_vpn.sh
+sudo ./setup_vpn.sh
+```
+
+2. Follow the interactive prompts to configure your VPN
+3. The script will handle everything automatically and provide connection details
+
+**That's it!** The script will install, configure, and start your VPN server.
+
+---
+
+## 📖 Manual Setup (Step by Step)
+
+If you prefer to understand each step or need custom configuration, follow the manual instructions below:
+
 ## What you'll get
 - A secure VPN server that clients can connect to
 - All client traffic routed through your server
@@ -231,8 +253,62 @@ ipsec statusall
 4. **Keep updated**: Regularly update StrongSwan and your server OS
 5. **Firewall rules**: Only allow necessary ports (500, 4500 UDP)
 
+## Automated Script Features
+
+The `setup_vpn.sh` script includes:
+
+### 🔧 **Interactive Configuration**
+- Prompts for all necessary settings
+- Automatic network interface detection
+- Random password generation option
+- Input validation and error checking
+
+### 🛡️ **Safety Features**
+- Automatic backup of existing configurations
+- Pre-flight system checks (root access, OS compatibility)
+- Service verification after installation
+- Rollback capability if something goes wrong
+
+### 📋 **What the Script Does**
+1. **System Preparation**: Installs packages, configures IP forwarding
+2. **IPsec Setup**: Creates configuration files with your settings
+3. **User Management**: Sets up VPN user accounts with secure passwords
+4. **Network Configuration**: Configures NAT and firewall rules
+5. **Service Management**: Starts and enables the VPN service
+6. **Verification**: Tests the installation and provides connection details
+
+### 📄 **Output Files**
+- `/root/vpn_client_info.txt`: Complete connection information for clients
+- `/root/vpn_backup_YYYYMMDD_HHMMSS/`: Backup of original configurations
+
+---
+
+## Script Usage Examples
+
+### Basic Usage
+```bash
+# Download and run (replace with your actual repo URL)
+sudo ./setup_vpn.sh
+```
+
+### What You'll Be Asked
+1. **Server identifier** (default: my.lan)
+2. **Pre-shared key** (can be auto-generated)
+3. **IP range for clients** (default: 192.168.1.0/29)
+4. **DNS server** (default: 8.8.8.8)
+5. **Network interface** (auto-detected)
+6. **User accounts** (usernames and passwords)
+
+---
+
 ## Next Steps
 
+### Using the Automated Script
+- Run the script and follow the prompts
+- Save the generated `/root/vpn_client_info.txt` file
+- Configure your devices using the provided connection details
+
+### Manual Configuration
 - Add more users by editing `/etc/ipsec.secrets`
 - Set up certificate-based authentication for better security
 - Configure split tunneling if you don't want all traffic routed through VPN
