@@ -3,6 +3,21 @@
 ## What is this?
 This guide helps you set up your own VPN (Virtual Private Network) server using StrongSwan and IPsec. A VPN allows you to securely connect to your server from anywhere and route your internet traffic through it, protecting your privacy and allowing access to your local network resources.
 
+## Table of Contents
+- [Quick Start](#quick-start-automated-setup)
+- [Manual Setup](#manual-setup-step-by-step)
+- [Prerequisites](#prerequisites)
+- [Installation](#step-1-install-required-software)
+- [Configuration](#step-2-enable-ip-forwarding)
+- [Authentication](#step-4-set-up-authentication)
+- [NAT Setup](#step-5-configure-network-address-translation-nat)
+- [Verification](#step-6-verify-installation)
+- [Client Configuration](#client-configuration)
+- [Troubleshooting](#troubleshooting)
+- [Security Best Practices](#security-best-practices)
+- [Script Features](#automated-script-features)
+- [Next Steps](#next-steps)
+
 ## 🚀 Quick Start (Automated Setup)
 
 **For beginners who want the fastest setup:**
